@@ -1,0 +1,10 @@
+# Local files excluded from website updates
+.DS_Store
+._*
+.env
+.env.*
+!.env.example
+/.codex/
+/AGENTS.override.md
+/drafts/
+/previews/
