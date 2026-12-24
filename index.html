@@ -127,6 +127,16 @@ reveals.forEach(function(el){observer.observe(el);});
 checkReveal();
 const enquiry = document.getElementById('enquiryForm');
 const feedback = document.getElementById('enquiryStatus');
+const directEmail = enquiry.querySelector('.enquiry-email-link');
+const emailSubject = directEmail.href;
+function updateEmailLink() {
+  const lines = ['name', 'email', 'role', 'need'].map(id => {
+    const input = document.getElementById(id);
+    return input.value.trim() ? input.labels[0].textContent.replace(' (optional)', '') + ': ' + input.value.trim() : '';
+  }).filter(Boolean);
+  directEmail.href = emailSubject + (lines.length ? '&body=' + encodeURIComponent(lines.join('\r\n')) : '');
+}
+directEmail.addEventListener('click', updateEmailLink);
 const sendButton = enquiry.querySelector('button[type="submit"]');
 enquiry.addEventListener('input', () => { feedback.textContent = ''; });
 enquiry.addEventListener('submit', async event => {
@@ -139,7 +149,7 @@ enquiry.addEventListener('submit', async event => {
   sendButton.textContent = 'Sending…';
   feedback.textContent = 'Sending your enquiry…';
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
+  const timer = setTimeout(() => controller.abort(), 60000);
   try {
     const response = await fetch(enquiry.action, {
       method: 'POST', body, headers: {Accept: 'application/json'}, signal: controller.signal
@@ -149,9 +159,10 @@ enquiry.addEventListener('submit', async event => {
       throw new Error('Submission unconfirmed');
     }
     enquiry.reset();
+    directEmail.href = emailSubject;
     feedback.textContent = 'Thank you. Your enquiry has been submitted. Nicholas will reply by email.';
   } catch {
-    feedback.textContent = 'We couldn’t confirm delivery. Your details are still here. Please try again or email Nicholas directly below.';
+    feedback.textContent = 'We couldn’t confirm delivery. Your details are still here. Use the link below to open your email app with your details filled in.';
   } finally {
     clearTimeout(timer);
     fields.forEach(field => { field.readOnly = false; });
