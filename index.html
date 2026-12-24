@@ -94,16 +94,16 @@ section{padding:80px 0}.center{max-width:840px;margin:0 auto;text-align:center}.
   </div></div></div></section>
 </main>
 
-<main id="Enquire" class="page"><section class="bg-dark"><div class="container reveal"><p class="eyebrow light">Enquire</p><h1 class="mt-3">Start with a confidential conversation.</h1><p class="lead mt-6">Use the form below to enquire about premium 1:1 coaching, mentorship or confidential advisory support.</p></div></section><section><div class="container"><form id="enquiryForm" class="reveal" action="https://formsubmit.co/ajax/info@performanceenhancement.com.au" method="post">
-  <input type="hidden" name="_subject" value="Performance Enhancement enquiry">
-  <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+<main id="Enquire" class="page"><section class="bg-dark"><div class="container reveal"><p class="eyebrow light">Enquire</p><h1 class="mt-3">Start with a confidential conversation.</h1><p class="lead mt-6">Use the form below to enquire about premium 1:1 coaching, mentorship or confidential advisory support.</p></div></section><section><div class="container"><form id="enquiryForm" class="reveal" action="https://formspree.io/f/mnpvlqdq" method="post">
+  <input type="hidden" name="subject" value="Performance Enhancement enquiry">
+  <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
   <div class="field-grid">
     <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*" placeholder="Your name"></div>
     <div><label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="Where should I reply?"></div>
   </div>
   <div class="mt-5"><label for="role">Role or context (optional)</label><input id="role" name="Role" maxlength="120" placeholder="e.g. Team leader"></div>
   <div class="mt-5"><label for="need">Primary need (optional)</label><input id="need" name="Primary need" maxlength="200" placeholder="e.g. Preparing for a difficult conversation" aria-describedby="enquiryPrivacy"></div>
-  <p id="enquiryPrivacy" class="muted mt-5">A brief outline is enough. Please leave out sensitive or identifying details about others. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a> emails your enquiry to Nicholas and retains a copy for 30 days.</p>
+  <p id="enquiryPrivacy" class="muted mt-5">A brief outline is enough. Please leave out sensitive or identifying details about others. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree</a> stores your enquiry and emails a copy to Nicholas.</p>
   <button type="submit" class="btn btn-dark mt-6">Send enquiry →</button>
   <p id="enquiryStatus" role="status" aria-live="polite" aria-atomic="true"></p>
   <p class="muted mt-5">Prefer to email Nicholas directly?<br><a class="enquiry-email-link" href="mailto:info@PerformanceEnhancement.com.au?subject=Performance%20Enhancement%20enquiry">info@PerformanceEnhancement.com.au</a></p>
@@ -149,21 +149,26 @@ enquiry.addEventListener('submit', async event => {
   sendButton.textContent = 'Sending…';
   feedback.textContent = 'Sending your enquiry…';
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 60000);
+  const pending = setTimeout(() => {
+    feedback.textContent = 'Still waiting for confirmation. Please keep this page open and avoid sending twice.';
+  }, 5000);
+  const timer = setTimeout(() => controller.abort(), 30000);
   try {
     const response = await fetch(enquiry.action, {
       method: 'POST', body, headers: {Accept: 'application/json'}, signal: controller.signal
     });
     const result = await response.json();
-    if (!response.ok || String(result.success) !== 'true' || /activat|confirm your email/i.test(result.message || '')) {
-      throw new Error('Submission unconfirmed');
+    if (!response.ok || !result || result.error || result.errors?.length || result.ok === false) {
+      feedback.textContent = 'The form couldn’t accept your enquiry. Please use the email link below to send your details directly.';
+      return;
     }
     enquiry.reset();
     directEmail.href = emailSubject;
     feedback.textContent = 'Thank you. Your enquiry has been submitted. Nicholas will reply by email.';
   } catch {
-    feedback.textContent = 'We couldn’t confirm delivery. Your details are still here. Use the link below to open your email app with your details filled in.';
+    feedback.textContent = 'Your enquiry may have gone through, but we haven’t received confirmation. Your details are still here if you prefer to email Nicholas directly.';
   } finally {
+    clearTimeout(pending);
     clearTimeout(timer);
     fields.forEach(field => { field.readOnly = false; });
     sendButton.disabled = false;
