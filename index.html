@@ -17,6 +17,12 @@ section{padding:80px 0}.center{max-width:840px;margin:0 auto;text-align:center}.
 .philosophy{max-width:1040px;margin:0 auto;border-radius:32px;background:#fff;padding:48px;box-shadow:0 1px 8px rgba(15,23,42,.08);text-align:center;transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s cubic-bezier(.22,1,.36,1)}.philosophy:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(15,23,42,.14)}.experience-box{height:100%;border-radius:32px;background:var(--slate-100);padding:32px;transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s cubic-bezier(.22,1,.36,1),background .32s ease}.experience-box:hover{transform:translateY(-6px);background:linear-gradient(135deg,var(--slate-100),#fff);box-shadow:0 24px 56px rgba(15,23,42,.13)}.experience-heading{display:flex;align-items:center;gap:16px;margin-bottom:20px}.experience-heading h2{font-size:clamp(34px,3.4vw,46px);margin:0;line-height:1;letter-spacing:-.045em;white-space:normal}.experience-box p{margin-top:16px;color:var(--slate-600);line-height:1.75}.leadership-quotes{display:grid;gap:16px;margin-top:28px}.leadership-quote{border-left:4px solid var(--red-500);background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 1px 6px rgba(15,23,42,.06)}.leadership-quote blockquote{margin:0;color:var(--slate-950);font-size:15px;line-height:1.45;font-weight:650}.leadership-quote cite{display:block;margin-top:8px;color:var(--slate-600);font-style:normal;font-size:12px;font-weight:700}.overview-heading{font-size:clamp(26px,3vw,36px);white-space:normal}.contact-line{border:1px solid var(--slate-200);border-radius:28px;padding:24px;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s cubic-bezier(.22,1,.36,1),border-color .3s ease}.contact-line:hover{transform:translateY(-5px);border-color:rgba(239,68,68,.25);box-shadow:0 18px 36px rgba(15,23,42,.11)}.contact-row{display:flex;align-items:center;gap:16px}.contact-row .iconbox{flex:0 0 auto}.contact-row h3{margin:0}.contact-row p{margin-top:4px}form{border-radius:32px;background:var(--slate-100);padding:32px;box-shadow:0 1px 8px rgba(15,23,42,.08);transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s cubic-bezier(.22,1,.36,1)}form:hover{transform:translateY(-5px);box-shadow:0 24px 52px rgba(15,23,42,.13)}label{display:block;margin-bottom:8px;font-size:14px;font-weight:700;color:var(--slate-700)}input,textarea{width:100%;border:1px solid var(--slate-200);background:#fff;border-radius:18px;padding:16px;outline:none;transition:.2s}input:focus,textarea:focus{box-shadow:0 0 0 2px var(--red-400);border-color:transparent}textarea{min-height:144px;resize:vertical}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}footer{background:var(--slate-950);color:var(--slate-400);padding:40px 0}.footer-inner{display:flex;justify-content:space-between;gap:24px;align-items:center}.reveal{opacity:0;transform:translateY(34px) scale(.985);filter:blur(3px);transition:opacity .72s ease,transform .72s cubic-bezier(.22,1,.36,1),filter .72s ease}.reveal.visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 @media(max-width:900px){.enquiry-email-link{font-size:13px;white-space:nowrap;letter-spacing:-.02em}.brand{min-width:0}.brand>span:last-child{min-width:0}.brand-sub{letter-spacing:.14em;line-height:1.35}.pill{width:auto;max-width:100%;line-height:1.45}.btn{width:100%;white-space:normal;text-align:center}.hero-actions{align-items:stretch}.feature-title-row,.experience-heading{align-items:center}.nav{display:none}.menu-btn{display:block}.hero-grid,.split,.split-wide{grid-template-columns:1fr}.hero-grid{padding-top:64px}.grid-3{grid-template-columns:1fr}.grid-2,.field-grid{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}.brand-title{font-size:22px}.brand-sub{font-size:11px}.mark{width:50px;height:50px}section{padding:56px 0}}
 
+#enquiryForm{max-width:800px;margin:auto}
+#enquiryForm a{text-decoration:underline;text-underline-offset:3px}
+#enquiryPrivacy{font-size:14px}
+#enquiryStatus:not(:empty){margin-top:16px;line-height:1.5;font-weight:600}
+#enquiryForm button:disabled{opacity:.7;cursor:wait}
+@media(max-width:540px){#enquiryForm{padding:20px}#enquiryForm .enquiry-email-link{white-space:normal;overflow-wrap:anywhere;font-size:clamp(11px,3.4vw,14px)}}
 </style>
 </head>
 <body>
@@ -88,7 +94,20 @@ section{padding:80px 0}.center{max-width:840px;margin:0 auto;text-align:center}.
   </div></div></div></section>
 </main>
 
-<main id="Enquire" class="page"><section class="bg-dark"><div class="container reveal"><p class="eyebrow light">Enquire</p><h1 class="mt-3">Start with a confidential conversation.</h1><p class="lead mt-6">Use the form below to enquire about premium 1:1 coaching, mentorship or confidential advisory support.</p></div></section><section><div class="container"><form id="enquiryForm" class="reveal" action="mailto:info@PerformanceEnhancement.com.au?subject=Performance%20Enhancement%20enquiry" method="post" enctype="text/plain"><div class="field-grid"><div><label for="name">Name</label><input id="name" name="Name" autocomplete="name" required placeholder="Your name"></div><div><label for="role">Role / context</label><input id="role" name="Role / context" placeholder="e.g. Consultant, manager, executive"></div></div><div class="mt-5"><label for="need">Primary need</label><input id="need" name="Primary need" placeholder="e.g. difficult conversation, leadership transition, advisory support"></div><button type="submit" class="btn btn-dark mt-6">Send enquiry →</button><p class="muted mt-5">This will open your email app with the enquiry details ready to send. You can also email <a href="mailto:info@PerformanceEnhancement.com.au?subject=Performance%20Enhancement%20enquiry"><span class="enquiry-email-link">info@PerformanceEnhancement.com.au</span></a> directly.</p></form></div></section></main>
+<main id="Enquire" class="page"><section class="bg-dark"><div class="container reveal"><p class="eyebrow light">Enquire</p><h1 class="mt-3">Start with a confidential conversation.</h1><p class="lead mt-6">Use the form below to enquire about premium 1:1 coaching, mentorship or confidential advisory support.</p></div></section><section><div class="container"><form id="enquiryForm" class="reveal" action="https://formsubmit.co/ajax/info@performanceenhancement.com.au" method="post">
+  <input type="hidden" name="_subject" value="Performance Enhancement enquiry">
+  <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+  <div class="field-grid">
+    <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*" placeholder="Your name"></div>
+    <div><label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="Where should I reply?"></div>
+  </div>
+  <div class="mt-5"><label for="role">Role or context (optional)</label><input id="role" name="Role" maxlength="120" placeholder="e.g. Team leader"></div>
+  <div class="mt-5"><label for="need">Primary need (optional)</label><input id="need" name="Primary need" maxlength="200" placeholder="e.g. Preparing for a difficult conversation" aria-describedby="enquiryPrivacy"></div>
+  <p id="enquiryPrivacy" class="muted mt-5">A brief outline is enough. Please leave out sensitive or identifying details about others. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit</a> emails your enquiry to Nicholas and retains a copy for 30 days.</p>
+  <button type="submit" class="btn btn-dark mt-6">Send enquiry →</button>
+  <p id="enquiryStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p class="muted mt-5">Prefer to email Nicholas directly?<br><a class="enquiry-email-link" href="mailto:info@PerformanceEnhancement.com.au?subject=Performance%20Enhancement%20enquiry">info@PerformanceEnhancement.com.au</a></p>
+</form></div></section></main>
 
 <footer><div class="container footer-inner"><div class="brand" style="cursor:default"><span class="mark"><img class="mark-logo" src="ChatGPT Image Black Logo.png" alt="Performance Enhancement logo"></span><span><span style="display:block;color:#fff">Performance Enhancement</span><span style="display:block;margin-top:4px;font-size:14px">Premium 1:1 coaching</span></span></div><button class="btn btn-red" data-page="Enquire">Enquire Now</button></div></footer>
 <script>
@@ -106,6 +125,40 @@ if(menuBtn&&mobile){menuBtn.addEventListener('click',function(){mobile.classList
 var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('visible');}});},{threshold:.16});
 reveals.forEach(function(el){observer.observe(el);});
 checkReveal();
+const enquiry = document.getElementById('enquiryForm');
+const feedback = document.getElementById('enquiryStatus');
+const sendButton = enquiry.querySelector('button[type="submit"]');
+enquiry.addEventListener('input', () => { feedback.textContent = ''; });
+enquiry.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (sendButton.disabled) return;
+  const body = new FormData(enquiry);
+  const fields = enquiry.querySelectorAll('input:not([type="hidden"])');
+  fields.forEach(field => { field.readOnly = true; });
+  sendButton.disabled = true;
+  sendButton.textContent = 'Sending…';
+  feedback.textContent = 'Sending your enquiry…';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(enquiry.action, {
+      method: 'POST', body, headers: {Accept: 'application/json'}, signal: controller.signal
+    });
+    const result = await response.json();
+    if (!response.ok || String(result.success) !== 'true' || /activat|confirm your email/i.test(result.message || '')) {
+      throw new Error('Submission unconfirmed');
+    }
+    enquiry.reset();
+    feedback.textContent = 'Thank you. Your enquiry has been submitted. Nicholas will reply by email.';
+  } catch {
+    feedback.textContent = 'We couldn’t confirm delivery. Your details are still here. Please try again or email Nicholas directly below.';
+  } finally {
+    clearTimeout(timer);
+    fields.forEach(field => { field.readOnly = false; });
+    sendButton.disabled = false;
+    sendButton.textContent = 'Send enquiry →';
+  }
+});
 </script>
 </body>
 </html>
