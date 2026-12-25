@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://performanceenhancement.com.au/sitemap.xml
